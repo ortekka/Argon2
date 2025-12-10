@@ -10,7 +10,7 @@ let package = Package(
     ],
     dependencies: [],
     targets: [
-        .target(name: "CArgon2", dependencies: [], path: "./Sources/phc-winner-argon2"),
+        .target(name: "CArgon2", dependencies: [], path: "./Sources/phc-winner-argon2", exclude: ["src/genkat.c"]),
         .target(name: "Argon2", dependencies: ["CArgon2"]),
         .testTarget(name: "Argon2Tests", dependencies: ["Argon2"]),
     ]
