@@ -12,7 +12,8 @@ public struct Argon2 {
     ///
     /// - Returns: The hashed and encoded byte array.
     public static func hash(_ bytes: [UInt8], context: Context = .default)throws -> [UInt8] {
-        var result: [Int8] = []
+        let resultLength = self.length(of: context)
+        var result: [Int8] = Array(repeating: 0, count: resultLength)
         
         let error = context.mode.method(
             context.iterations,
@@ -24,7 +25,7 @@ public struct Argon2 {
             context.salt.count,
             Int(context.hashLength),
             &result,
-            self.length(of: context)
+            resultLength
         )
         
         guard error == 0 else {
